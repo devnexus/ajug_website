@@ -1,14 +1,17 @@
 <section id="events" class="d-flex flex-column justify-content-start section ml-lg-5">
   {% assign meetup_docs = site.posts | sort: "date" %}
-  {% assign today_date = 'now' | date: '%Y-%m-%d' %}
+  {% assign now_epoch = 'now' | date: '%s' %}
   {% assign upcoming_meetups = '' | split: '' %}
   {% assign past_meetups = '' | split: '' %}
   {% for item in meetup_docs %}
-    {% assign item_date = item.date | date: '%Y-%m-%d' %}
-    {% if item_date >= today_date %}
-      {% assign upcoming_meetups = upcoming_meetups | push: item %}
+     {% assign item_date = item.date | date: '%Y-%m-%d' %}
+     {% assign cutoff_string = item_date | append: ' 19:00:00' %}
+     {% assign cutoff_epoch = cutoff_string | date: '%s' %}
+
+    {% if now_epoch >= cutoff_epoch %}
+        {% assign past_meetups = past_meetups | push: item %}
     {% else %}
-      {% assign past_meetups = past_meetups | push: item %}
+         {% assign upcoming_meetups = upcoming_meetups | push: item %}
     {% endif %}
   {% endfor %}
   {% assign past_meetups = past_meetups | reverse %}
