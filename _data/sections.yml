@@ -6,7 +6,7 @@
   show: false
   link: join
   inHeader: true
-- name: 2022 Events
+- name: Events
   show: true
   link: events
   inHeader: true
